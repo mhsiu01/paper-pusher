@@ -1,0 +1,2 @@
+mini-racer==0.14.1
+pyflakes==3.4.0

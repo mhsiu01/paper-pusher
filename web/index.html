@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper-pusher</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="viz-root" id="root">
+
+  <header class="bar">
+    <strong class="brand">paper-pusher</strong>
+    <form id="searchForm" class="search">
+      <input id="searchBox" type="search" placeholder="Paper title, DOI, arXiv id, or link" autocomplete="off">
+      <button type="submit">Find</button>
+    </form>
+    <button id="themeBtn" class="ghost" title="Switch between light and dark">Dark</button>
+  </header>
+
+  <div id="status" class="status" hidden></div>
+
+  <!-- filters sit in one row above the chart -->
+  <div class="bar filters">
+    <label>View
+      <select id="plotMode">
+        <option value="timeline">Timeline</option>
+        <option value="topics">Topic clusters</option>
+        <option value="tsne">Text embeddings · t-SNE (experimental)</option>
+      </select>
+    </label>
+    <label>Minimum
+      <input id="minCites" type="number" min="0" value="1" step="1"> citations
+    </label>
+    <label title="Citations divided by age in years plus one, measured when the count was fetched."><input id="impactSize" type="checkbox"> Size by age-adjusted citations</label>
+    <label>Labels
+      <select id="labels">
+        <option value="frontier">newest-and-most-cited edge</option>
+        <option value="cited">most cited</option>
+        <option value="none">none</option>
+      </select>
+    </label>
+    <label><input id="fullRange" type="checkbox"> whole time span</label>
+    <button id="fitBtn" class="ghost" title="Back to a view that holds everything (or double-click the chart)">Fit</button>
+    <span class="hint inline">drag to move · scroll to zoom · shift-drag to select</span>
+    <span class="spacer"></span>
+    <span class="legend" id="legend"></span>
+  </div>
+
+  <main class="layout">
+    <section class="plotwrap">
+      <canvas id="base"></canvas>
+      <canvas id="overlay"></canvas>
+      <div id="tip" class="tip" hidden></div>
+      <p class="caption" id="caption"></p>
+    </section>
+
+    <div id="sideDivider" role="separator" tabindex="0" aria-label="Resize paper sidebar" aria-orientation="vertical" aria-controls="sidebar"></div>
+    <aside id="sidebar" class="side">
+      <div id="seedPanel">
+        <h2>Seeds</h2>
+        <ul id="seedList" class="seeds"></ul>
+        <p class="hint" id="seedHint">Find a paper above to start. Click any dot to open
+          it; click <em>Add as seed</em> to pull in its references and citing papers.</p>
+        <div class="exports">
+          <a href="/api/export?format=csv" download="paper-pusher.csv">Export CSV</a>
+          <a href="/api/export?format=bibtex" download="paper-pusher.bib">Export BibTeX</a>
+        </div>
+      </div>
+
+      <div id="detail" class="detail" hidden></div>
+      <div id="tableView" class="detail" hidden></div>
+      <details class="detail"><summary>Topics</summary><div id="topics"></div></details>
+    </aside>
+  </main>
+</div>
+<dialog id="figureViewer" aria-label="Paper figure viewer">
+  <div class="viewerBar">
+    <strong id="figurePosition" aria-live="polite"></strong>
+    <button id="zoomOutFigure" aria-label="Zoom out">−</button>
+    <output id="figureZoom">100%</output>
+    <button id="zoomInFigure" aria-label="Zoom in">+</button>
+    <button id="prevFigure" aria-label="Previous figure">←</button>
+    <button id="nextFigure" aria-label="Next figure">→</button>
+    <button id="closeViewer" autofocus>Close</button>
+  </div>
+  <figure><div id="figureStage" tabindex="0" aria-label="Scrollable figure"><img id="focusedFigure" alt=""></div><figcaption id="figureCaption"></figcaption></figure>
+</dialog>
+<script src="/core.js"></script>
+<script src="/figures.js"></script>
+<script src="/plot.js"></script>
+</body>
+</html>

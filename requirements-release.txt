@@ -1,0 +1,14 @@
+# CPython 3.12. Linux and macOS release build.
+altgraph==0.17.5
+certifi==2026.2.25
+joblib==1.5.2
+macholib==1.16.3 ; sys_platform == "darwin"
+numpy==2.2.6
+packaging==25.0
+pyinstaller==6.17.0
+pyinstaller-hooks-contrib==2025.11
+pymupdf==1.26.7
+scikit-learn==1.7.2
+scipy==1.15.3
+setuptools==80.9.0
+threadpoolctl==3.6.0

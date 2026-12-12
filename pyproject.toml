@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-pusher"
+version = "0.1.0"
+description = "Build and explore a local citation map"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+full = ["scikit-learn>=1.5,<2", "PyMuPDF>=1.24,<2"]
+
+[project.scripts]
+paper-pusher = "paperpusher.cli:main"
+
+[tool.setuptools]
+packages = ["paperpusher", "paperpusher_web"]
+py-modules = ["paper_pusher"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+paperpusher_web = "web"
+
+[tool.setuptools.package-data]
+paperpusher_web = ["*.html", "*.js", "*.css"]
